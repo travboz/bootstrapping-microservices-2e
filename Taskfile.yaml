@@ -40,3 +40,9 @@ tasks:
   run/dhub/video-streaming:
     cmds:
       - podman run -d -p 3000:3000 --env PORT=3000 travboz/video-streaming:latest
+
+  podman/remove-image:
+    vars:
+      SOME_IMAGE_ID: 50m31MAG3_id
+    cmds:
+      - podman rmi {{.SOME_IMAGE_ID}}
