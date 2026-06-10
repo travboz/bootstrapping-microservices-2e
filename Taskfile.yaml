@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+vars:
+  GREETING: Hello, world!
+
+tasks:
+  default:
+    desc: Print a greeting message
+    cmds:
+      - echo "{{.GREETING}}"
+    silent: true
+
+  build/video-streaming:
+    vars:
+      IMAGE_TAG: video-streaming
+      DOCKERFILE_PATH: ./Dockerfile
+      BUILD_CONTEXT: .
+    desc: Build our video-streaming microservice image
+    cmds:
+      - podman build -t {{.IMAGE_TAG}} --file {{.DOCKERFILE_PATH}} {{.BUILD_CONTEXT}}
+
+  run/video-streaming:
+    vars:
+      CONTAINER_PORT: 3000
+      EXTERNAL_PORT: 3001
+      API_PORT: 3000
+      IMAGE: video-streaming
+    desc: Run an instance of the video-streaming microservice
+    cmds:
+      - podman run -d -p {{.EXTERNAL_PORT}}:{{.CONTAINER_PORT}} --env PORT={{.API_PORT}} {{.IMAGE}}
