@@ -5,6 +5,7 @@
   "main": "main.js",
   "scripts": {
     "start": "PORT=3000 node ./src/main.js",
+    "start:dev": "PORT=3000 nodemon ./src/main.js",
     "install-for-prod": "npm install --omit=dev"
   },
   "keywords": [],
@@ -13,5 +14,8 @@
   "type": "commonjs",
   "dependencies": {
     "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }
