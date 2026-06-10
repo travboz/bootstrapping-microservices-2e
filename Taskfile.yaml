@@ -30,3 +30,13 @@ tasks:
     desc: Run an instance of the video-streaming microservice
     cmds:
       - podman run -d -p {{.EXTERNAL_PORT}}:{{.CONTAINER_PORT}} --env PORT={{.API_PORT}} {{.IMAGE}}
+
+  push/video-streaming:
+    cmds:
+      - podman login docker.io
+      - podman tag video-streaming:latest travboz/video-streaming:latest
+      - podman push travboz/video-streaming:latest
+
+  run/dhub/video-streaming:
+    cmds:
+      - podman run -d -p 3000:3000 --env PORT=3000 travboz/video-streaming:latest
