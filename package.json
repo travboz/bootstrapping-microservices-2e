@@ -4,7 +4,8 @@
   "description": "",
   "main": "main.js",
   "scripts": {
-    "start": "node ./src/main.js"
+    "start": "PORT=3000 node ./src/main.js",
+    "install-for-prod": "npm install --omit=dev"
   },
   "keywords": [],
   "author": "",
