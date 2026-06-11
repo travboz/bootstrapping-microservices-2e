@@ -46,3 +46,18 @@ tasks:
       SOME_IMAGE_ID: 50m31MAG3_id
     cmds:
       - podman rmi {{.SOME_IMAGE_ID}}
+
+  compose/up:
+    desc: Compose up our video streaming microservice
+    cmds:
+      - podman compose up --build
+
+  compose/down:
+    desc: Compose down our video-streaming microservice
+    cmds:
+      - podman compose down
+
+  compose/rebuild:
+    desc: Clean restart of service containers and environment
+    cmds:
+      - podman compose down --volumes && podman compose up --build

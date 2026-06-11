@@ -1,12 +1,12 @@
-README.md
+# README.md
 
 Dockerfile
 .dockerignore
 
 node_modules
 
-.git
-.github
-.gitignore
+# .git
+# .github
+# .gitignore
 
 Taskfile.yaml

@@ -35,5 +35,6 @@ app.get("/video", async (req, res) => {
 
 // Start the HTTP server.
 app.listen(port, () => {
-    console.log(`Microservice listening on port ${port}, point your browser at http://localhost:${port}/video`);
+    // console.log(`Microservice listening on port ${port}, point your browser at http://localhost:${port}/video`);
+    console.log(`Microservice online`);
 });
