@@ -13,3 +13,16 @@ services:
     environment:
       - PORT=80
     restart: no # if microservice crashes, don't auto restart
+  
+  # video-storage:
+  #   image: s3-blob-storage
+  #   build:
+  #     context: ./video-storage
+  #     dockerfile: Dockerfile
+  #   volumes:
+  #     - ~/.aws/credentials:/root/.aws/credentials:ro
+  #     - ~/.aws/config:/root/.aws/config:ro
+  #   ports: 
+  #     - 4001:80
+  #   environment:
+  #     - AWS_REGION=ap-southeast-2

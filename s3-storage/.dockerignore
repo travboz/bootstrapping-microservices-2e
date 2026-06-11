@@ -1,0 +1,12 @@
+# README.md
+
+Dockerfile
+.dockerignore
+
+node_modules
+
+# .git
+# .github
+# .gitignore
+
+Taskfile.yaml
