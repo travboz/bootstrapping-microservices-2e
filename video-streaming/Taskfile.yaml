@@ -12,6 +12,15 @@ tasks:
       - echo "{{.GREETING}}"
     silent: true
 
+  start:
+    desc: Run video-streaming microservice using npm scripts
+    env:
+      PORT: 80
+      VIDEO_STORAGE_HOST: video-storage
+      VIDEO_STORAGE_PORT: 80
+    cmds:
+      - npm run start
+
   build/video-streaming:
     vars:
       IMAGE_TAG: video-streaming

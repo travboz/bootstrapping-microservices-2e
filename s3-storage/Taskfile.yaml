@@ -12,6 +12,16 @@ tasks:
       - echo "{{.GREETING}}"
     silent: true
 
+  start:
+    desc: Run s3-storage microservice using npm scripts
+    env:
+      PORT: "80"
+      S3_BUCKET_NAME: bootstrapping-microservices-video-storage-001-tb
+      AWS_PROFILE: bootstrapping-microservices-terraform-user
+      AWS_REGION: ap-southeast-2
+    cmds:
+      - npm run start
+
   build/video-streaming:
     vars:
       IMAGE_TAG: video-streaming
