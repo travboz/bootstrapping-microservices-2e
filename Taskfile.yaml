@@ -11,14 +11,15 @@ tasks:
 
   # Video Streaming tasks
   stream-start:
-    desc: Start the s3-storage microservice using node
+    desc: Start the video-streaming microservice using node
     cmds:
       - task -d video-streaming start
 
   compose/up:
-    desc: Compose up all microservices
+    desc: Start up all microservices
     cmds:
-      - podman compose up --build
+      # - podman compose up --build
+      - podman-compose --env-file ./.env up --build
 
   compose/down:
     desc: Compose down all microservices
