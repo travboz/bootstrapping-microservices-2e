@@ -19,7 +19,7 @@ tasks:
     desc: Start up all microservices
     cmds:
       # - podman compose up --build
-      - podman-compose --env-file ./.env up --build
+      - podman compose --env-file ./.env up --build
 
   compose/down:
     desc: Compose down all microservices

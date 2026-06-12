@@ -58,7 +58,6 @@ app.get("/video", async (req, res) => {
 
 // Start the HTTP server.
 app.listen(PORT, () => {
-    // console.log(`Microservice listening on port ${port}, point your browser at http://localhost:${port}/video`);
     console.log(`Microservice online`);
     console.log({ PORT, S3_BUCKET_NAME, AWS_PROFILE, AWS_REGION });
 });
