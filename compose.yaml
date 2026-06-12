@@ -1,6 +1,21 @@
 version: '3'
 
 services:
+  db:
+    image: mongo:latest
+    container_name: db
+    ports:
+      - ${DB_SERVICE_PORT}:27017
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_PASSWORD}
+    volumes:
+      - type: bind
+        source: ./mongo_data
+        target: /data/db
+        read_only: false
+    restart: always
+
   video-storage:
     image: s3-storage
     build:
@@ -29,7 +44,11 @@ services:
       - ${STREAMING_SERVICE_PORT}:80
     environment:
       - PORT=80
+      - DB_HOST=mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@db:27017
+      - DB_NAME=video-streaming
       - VIDEO_STORAGE_HOST=video-storage
       - VIDEO_STORAGE_PORT=80
+    depends_on:
+      - db
     restart: no # if microservice crashes, don't auto restart
   
