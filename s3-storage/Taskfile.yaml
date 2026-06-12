@@ -2,72 +2,40 @@
 
 version: "3"
 
-vars:
-  GREETING: Hello, world!
+dotenv: [".env"] # Loads s3-storage/.env
 
 tasks:
-  default:
-    desc: Print a greeting message
-    cmds:
-      - echo "{{.GREETING}}"
-    silent: true
-
   start:
     desc: Run s3-storage microservice using npm scripts
-    env:
-      PORT: "80"
-      S3_BUCKET_NAME: bootstrapping-microservices-video-storage-001-tb
-      AWS_PROFILE: bootstrapping-microservices-terraform-user
-      AWS_REGION: ap-southeast-2
     cmds:
+      - echo "PORT={{.PORT}}"
+      - echo "S3_BUCKET_NAME={{.S3_BUCKET_NAME}}"
+      - echo "AWS_PROFILE={{.AWS_PROFILE}}"
+      - echo "AWS_REGION={{.AWS_REGION}}"
       - npm run start
 
-  build/video-streaming:
-    vars:
-      IMAGE_TAG: video-streaming
-      DOCKERFILE_PATH: ./Dockerfile
-      BUILD_CONTEXT: .
-    desc: Build our video-streaming microservice image
-    cmds:
-      - podman build -t {{.IMAGE_TAG}} --file {{.DOCKERFILE_PATH}} {{.BUILD_CONTEXT}}
+  # build/video-streaming:
+  #   vars:
+  #     IMAGE_TAG: video-streaming
+  #     DOCKERFILE_PATH: ./Dockerfile
+  #     BUILD_CONTEXT: .
+  #   desc: Build our video-streaming microservice image
+  #   cmds:
+  #     - podman build -t {{.IMAGE_TAG}} --file {{.DOCKERFILE_PATH}} {{.BUILD_CONTEXT}}
 
-  run/video-streaming:
-    vars:
-      CONTAINER_PORT: 3000
-      EXTERNAL_PORT: 3001
-      API_PORT: 3000
-      IMAGE: video-streaming
-    desc: Run an instance of the video-streaming microservice
-    cmds:
-      - podman run -d -p {{.EXTERNAL_PORT}}:{{.CONTAINER_PORT}} --env PORT={{.API_PORT}} {{.IMAGE}}
+  # run/video-streaming:
+  #   desc: Run an instance of the video-streaming microservice
+  #   cmds:
+  #     - podman run -d -p {{.EXTERNAL_PORT}}:{{.CONTAINER_PORT}} --env PORT={{.API_PORT}} {{.IMAGE}}
 
-  push/video-streaming:
-    cmds:
-      - podman login docker.io
-      - podman tag video-streaming:latest travboz/video-streaming:latest
-      - podman push travboz/video-streaming:latest
+  # push/video-streaming:
+  #   cmds:
+  #     - podman login docker.io
+  #     - podman tag video-streaming:latest travboz/video-streaming:latest
+  #     - podman push travboz/video-streaming:latest
 
-  run/dhub/video-streaming:
-    cmds:
-      - podman run -d -p 3000:3000 --env PORT=3000 travboz/video-streaming:latest
-
-  podman/remove-image:
-    vars:
-      SOME_IMAGE_ID: 50m31MAG3_id
-    cmds:
-      - podman rmi {{.SOME_IMAGE_ID}}
-
-  compose/up:
-    desc: Compose up our video streaming microservice
-    cmds:
-      - podman compose up --build
-
-  compose/down:
-    desc: Compose down our video-streaming microservice
-    cmds:
-      - podman compose down
-
-  compose/rebuild:
-    desc: Clean restart of service containers and environment
-    cmds:
-      - podman compose down --volumes && podman compose up --build
+  # podman/remove-image:
+  #   vars:
+  #     SOME_IMAGE_ID: 50m31MAG3_id
+  #   cmds:
+  #     - podman rmi {{.SOME_IMAGE_ID}}

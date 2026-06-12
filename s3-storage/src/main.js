@@ -43,6 +43,8 @@ app.get("/video", async (req, res) => {
         Key: "videos/" + videoPath,
     });
 
+    console.log({ "video file key for S3": "videos/" + videoPath })
+
     const response = await s3.send(command);
 
 
@@ -52,4 +54,11 @@ app.get("/video", async (req, res) => {
     });
 
     response.Body.pipe(res);
+});
+
+// Start the HTTP server.
+app.listen(PORT, () => {
+    // console.log(`Microservice listening on port ${port}, point your browser at http://localhost:${port}/video`);
+    console.log(`Microservice online`);
+    console.log({ PORT, S3_BUCKET_NAME, AWS_PROFILE, AWS_REGION });
 });

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+tasks:
+  # S3 Storage tasks
+  s3-start:
+    desc: Start the s3-storage microservice using node
+    cmds:
+      - task -d s3-storage start
+
+  # Video Streaming tasks
+  stream-start:
+    desc: Start the s3-storage microservice using node
+    cmds:
+      - task -d video-streaming start
+
+  compose/up:
+    desc: Compose up all microservices
+    cmds:
+      - podman compose up --build
+
+  compose/down:
+    desc: Compose down all microservices
+    cmds:
+      - podman compose down
+
+  compose/rebuild:
+    desc: Clean restart of all service containers
+    cmds:
+      - podman compose down --volumes && podman compose up --build

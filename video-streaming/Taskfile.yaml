@@ -2,22 +2,11 @@
 
 version: "3"
 
-vars:
-  GREETING: Hello, world!
+dotenv: [".env"] # Loads video-streaming/.env
 
 tasks:
-  default:
-    desc: Print a greeting message
-    cmds:
-      - echo "{{.GREETING}}"
-    silent: true
-
   start:
     desc: Run video-streaming microservice using npm scripts
-    env:
-      PORT: 80
-      VIDEO_STORAGE_HOST: video-storage
-      VIDEO_STORAGE_PORT: 80
     cmds:
       - npm run start
 
@@ -31,11 +20,6 @@ tasks:
       - podman build -t {{.IMAGE_TAG}} --file {{.DOCKERFILE_PATH}} {{.BUILD_CONTEXT}}
 
   run/video-streaming:
-    vars:
-      CONTAINER_PORT: 3000
-      EXTERNAL_PORT: 3001
-      API_PORT: 3000
-      IMAGE: video-streaming
     desc: Run an instance of the video-streaming microservice
     cmds:
       - podman run -d -p {{.EXTERNAL_PORT}}:{{.CONTAINER_PORT}} --env PORT={{.API_PORT}} {{.IMAGE}}
@@ -45,28 +29,3 @@ tasks:
       - podman login docker.io
       - podman tag video-streaming:latest travboz/video-streaming:latest
       - podman push travboz/video-streaming:latest
-
-  run/dhub/video-streaming:
-    cmds:
-      - podman run -d -p 3000:3000 --env PORT=3000 travboz/video-streaming:latest
-
-  podman/remove-image:
-    vars:
-      SOME_IMAGE_ID: 50m31MAG3_id
-    cmds:
-      - podman rmi {{.SOME_IMAGE_ID}}
-
-  compose/up:
-    desc: Compose up our video streaming microservice
-    cmds:
-      - podman compose up --build
-
-  compose/down:
-    desc: Compose down our video-streaming microservice
-    cmds:
-      - podman compose down
-
-  compose/rebuild:
-    desc: Clean restart of service containers and environment
-    cmds:
-      - podman compose down --volumes && podman compose up --build
